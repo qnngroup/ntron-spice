@@ -83,7 +83,7 @@
 
 ** MAIN CIRCUIT GATE **
 * inductor
-Lg g N_g_int Flux=((1.001-(v(N_g_res)/{Rnorm_g}))*(3*{Lind_g*Isw_g/C}*(if(C*x>{Isw_g},2,sin(1/3*asin(C*x/{Isw_g})))))) Rser = 1e-12 Rpar = {Ind_Z_max}
+Lg g N_g_int Flux=((1.001-(v(N_g_res)/{Rnorm_g}))*({Lind_g*(x + x**3 * 4/27*(C/Isw_g)**2 + x**5 * 16/243*(C/Isw_g)**4)})) Rser = 1e-12 Rpar = {Ind_Z_max}
 
 * hotspot resistor
 B_Rg N_g_int center V=if(v(N_g_res)>0,v(N_g_res)*i(B_Rg),0)
@@ -120,7 +120,7 @@ B_Isw_suppress 0 N_Isw_channel I=if(abs(i(Lg))>{Isw_g} ,
 
 ** MAIN CIRCUIT SOURCE **
 * inductor
-Ls s N_s_int Flux=((1.001-(v(N_s_res)/{Rnorm_s}))*(3*{Lind_s*Isw_s/C}*(if(C*x>{Isw_s},2,sin(1/3*asin(C*x/{Isw_s})))))) Rser = 1e-12 Rpar = {Ind_Z_max}
+Ls s N_s_int Flux=((1.001-(v(N_s_res)/{Rnorm_s}))*({Lind_s*(x + x**3 * 4/27*(C/Isw_s)**2 + x**5 * 16/243*(C/Isw_s)**4)})) Rser = 1e-12 Rpar = {Ind_Z_max}
 
 * hotspot resistor
 B_Rs N_s_int center V=if(v(N_s_res)>0, v(N_s_res)*i(B_Rs), 0)
@@ -151,9 +151,9 @@ B_s_hotspot N_s_res 0 V=sdt(if(v(N_s_state) & v(N_s_res)<{Rnorm_s},
 
 
 * inductors
-Ld d N_d_int Flux=((1.001-(v(N_d_res)/{Rnorm_d}))*(3*{Lind_d*Isw_d/C}*(if(C*x>{Isw_d},2,sin(1/3*asin(C*x/{Isw_d})))))) Rser = 1e-12 Rpar = {Ind_Z_max}
+Ld d N_d_int Flux=((1.001-(v(N_d_res)/{Rnorm_d}))*({Lind_d*(x + x**3 * 4/27*(C/Isw_d)**2 + x**5 * 16/243*(C/Isw_d)**4)})) Rser = 1e-12 Rpar = {Ind_Z_max}
 
-Lc N_d_int N_c_int Flux=((1.001-(v(N_c_res)/{Rnorm_c}))*(3*{Lind_c*Isw_c/C}*(if(C*x>{Isw_c},2,sin(1/3*asin(C*x/{Isw_c})))))) Rser = 1e-12 Rpar = {Ind_Z_max}
+Lc N_d_int N_c_int Flux=((1.001-(v(N_c_res)/{Rnorm_c}))*({Lind_c*(x + x**3 * 4/27*(C/Isw_c)**2 + x**5 * 16/243*(C/Isw_c)**4)})) Rser = 1e-12 Rpar = {Ind_Z_max}
 
 * hotspot resistor
 B_Rc N_c_int center V=if((v(N_c_res) + v(N_d_res))>0, (v(N_c_res) + v(N_d_res))*i(B_Rc), 0)
